@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Student Dashboard</h1>
+
+    <p>You are successfully logged in as Student.</p>
+
+<h2>My Profile</h2>
+
+<p><strong>Student ID:</strong> {{ student.id }}</p>
+
+<p><strong>Admission Number:</strong> {{ student.admission_number }}</p>
+
+<p><strong>First Name:</strong> {{ student.first_name }}</p>
+
+<p><strong>Last Name:</strong> {{ student.last_name }}</p>
+
+<p><strong>Email:</strong> {{ student.email }}</p>
+
+<p><strong>Phone:</strong> {{ student.phone }}</p>
+
+<p><strong>Gender:</strong> {{ student.gender }}</p>
+
+<p><strong>Admission Year:</strong> {{ student.admission_year }}</p>
+
+<p><strong>Status:</strong> {{ student.status }}</p>
+
+
+
+{% include "partials/ai_chat_widget.html" %}
+
+</body>
+</html>

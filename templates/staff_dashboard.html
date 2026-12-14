@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Staff Dashboard</h1>
+   
+
+    <p>You are successfully logged in as Staff.</p>
+    </h2>My Staff Profile</h2>
+
+    <p><strong>Staff ID:</strong> {{ staff.id }}</p>
+    <p><strong>Employee Number:</strong> {{ staff.employee_number }}</p>
+
+    <p><strong>First Name:</strong> {{ staff.first_name }}</p>
+
+    <p><strong>Last Name:</strong> {{ staff.last_name }}</p>
+
+    <p><strong>Email:</strong> {{ staff.email }}</p>
+
+    <p><strong>Phone:</strong> {{ staff.phone }}</p>
+
+    <p><strong>Designation:</strong> {{ staff.designation }}</p>
+
+    <p><strong>Department ID:</strong> {{ staff.department_id }}</p>
+
+
+
+    {% include "partials/ai_chat_widget.html" %}
+    
+</body>
+</html>

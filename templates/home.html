@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Management</title>
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Login Portal</div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{{ url_for('student_list') }}">Students</a></li>
+            
+        </ul>
+
+        <a href="#login" class="login-btn">Login</a>
+    </nav>
+
+
+    <!-- Home Section -->
+    <section class="hero">
+
+        <h1>College Management System</h1>
+
+        <p>
+            A complete platform to manage students,
+            staff, courses and academic activities.
+        </p>
+
+        <a href="#login" class="main-btn">Get Started</a>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+
+        <h2>About Our Institution</h2>
+
+        <p>
+            Our Student Management System helps educational
+            institutions manage student information,
+            academic records and administrative activities
+            in one place.
+        </p>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section id="features">
+
+        <h2>Our Services</h2>
+
+        <div class="features">
+
+            <div class="card">
+                <h3>Student Management</h3>
+                <p>Manage student profiles and academic records.</p>
+            </div>
+
+            <div class="card">
+                <h3>Staff Management</h3>
+                <p>Manage staff details and assigned subjects.</p>
+            </div>
+
+            <div class="card">
+                <h3>Attendance</h3>
+                <p>Track daily student attendance.</p>
+            </div>
+
+            <div class="card">
+                <h3>Examinations</h3>
+                <p>Manage examination marks and results.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- Login Section -->
+<section id="login">
+
+    <h2>Choose Your Login</h2>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Admin Login</h3>
+            <p>Manage the entire institution.</p>
+            <a href="{{ url_for('admin_login') }}"
+               class="main-btn">Login as Admin</a>
+        </div>
+
+        <div class="card">
+            <h3>Staff Login</h3>
+            <p>Manage classes and student records.</p>
+            <a href="{{ url_for('staff_login') }}"
+               class="main-btn">Login as Staff</a>
+        </div>
+
+        <div class="card">
+            <h3>Student Login</h3>
+            <p>View your academic information.</p>
+            <a href="{{ url_for('student_login') }}"
+               class="main-btn">Login as Student</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Email: student@flaskproject.com</p>
+        <p>Phone: +91 9876543210</p>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 student management system. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+

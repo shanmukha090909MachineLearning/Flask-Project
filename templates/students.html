@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | Flask Project</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 45px auto;
+        }
+
+        /* Header Section */
+
+        .header {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+            min-height: 85px;
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 34px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .header-content p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Add Student Button */
+
+        .add-btn {
+            position: absolute;
+            right: 0;
+            top: 10px;
+
+            background: #2563eb;
+            color: white;
+
+            padding: 13px 22px;
+            border-radius: 7px;
+
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Table Card */
+
+        .table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+
+            overflow-x: auto;
+        }
+
+        /* Table */
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .student-table thead {
+            background: #1e40af;
+            color: white;
+        }
+
+        .student-table th {
+            padding: 16px 12px;
+            text-align: left;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .student-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .student-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .student-table tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        /* Status Badge */
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+
+            padding: 6px 13px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+        /* Edit Button */
+
+        .edit-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+
+    background: #1d4ed8;
+}
+
+
+/* Delete Button */
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .add-btn {
+                position: static;
+            }
+
+            .header-content h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div class="header-content">
+
+                <h1>Student Management</h1>
+
+                <p>Manage and monitor all registered students</p>
+
+            </div>
+
+            <a href="{{ url_for('add_student') }}" class="add-btn">
+                + Add New Student
+            </a>
+
+        </div>
+
+
+        <!-- Student Table -->
+
+        <div class="table-card">
+
+            <table class="student-table">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Admission Number</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+    {% for student in students %}
+
+    <tr>
+
+        <td>{{ student.id }}</td>
+
+        <td>{{ student.admission_number }}</td>
+
+        <td>
+            {{ student.first_name }}
+            {{ student.last_name }}
+        </td>
+
+        <td>{{ student.email }}</td>
+
+        <td>{{ student.phone or '-' }}</td>
+
+        <td>{{ student.course.name }}</td>
+
+        <td>
+            <span class="status">
+                {{ student.status }}
+            </span>
+        </td>
+
+        <!-- Actions Column -->
+        <td>
+
+            <a href="{{ url_for('edit_student', student_id=student.id) }}"
+               class="edit-btn">
+                Edit
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('delete_student', student_id=student.id) }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    {% else %}
+
+    <tr>
+        <td colspan="8">No students found.</td>
+    </tr>
+
+    {% endfor %}
+
+</tbody>
+
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <a href="{{ url_for('home') }}">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

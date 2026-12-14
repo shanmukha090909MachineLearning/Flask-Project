@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .error {
+            color: #dc2626;
+            background: #fee2e2;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student Details</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Admission Number</label>
+        <input type="text" name="admission_number"
+               value="{{ student.admission_number }}" required>
+
+        <label>First Name</label>
+        <input type="text" name="first_name"
+               value="{{ student.first_name }}" required>
+
+        <label>Last Name</label>
+        <input type="text" name="last_name"
+               value="{{ student.last_name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               value="{{ student.email }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone"
+               value="{{ student.phone or '' }}">
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="">Select Gender</option>
+            <option value="Male" {% if student.gender == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if student.gender == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if student.gender == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth"
+               value="{{ student.date_of_birth if student.date_of_birth else '' }}">
+        <label>Admission Year</label>
+        <input type="number" name="admission_year"
+               value="{{ student.admission_year }}" required>
+
+        <label>Address</label>
+        <textarea name="address" rows="3">{{ student.address or '' }}</textarea>
+
+        <label>Course</label>
+        <select name="course_id" required>
+            {% for course in courses %}
+                <option value="{{ course.id }}"
+                    {% if student.course_id == course.id %}selected{% endif %}>
+                    {{ course.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Active" {% if student.status == 'Active' %}selected{% endif %}>Active</option>
+            <option value="Inactive" {% if student.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <a href="{{ url_for('student_list') }}" class="back-link">
+        Back to Student List
+    </a>
+
+</div>
+
+</body>
+</html>

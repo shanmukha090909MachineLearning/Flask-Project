@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Staff</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Edit Staff Details</h1>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Employee Number</label>
+            <input type="text" name="employee_number"
+                   value="{{ staff.employee_number }}" required>
+
+            <label>First Name</label>
+            <input type="text" name="first_name"
+                   value="{{ staff.first_name }}" required>
+
+            <label>Last Name</label>
+            <input type="text" name="last_name"
+                   value="{{ staff.last_name }}" required>
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ staff.email }}" required>
+
+            <label>Phone</label>
+            <input type="text" name="phone"
+                   value="{{ staff.phone or '' }}">
+
+            <label>Designation</label>
+            <input type="text" name="designation"
+                   value="{{ staff.designation or '' }}">
+
+            <label>Department</label>
+            <select name="department_id" required>
+
+                {% for department in departments %}
+                    <option value="{{ department.id }}"
+                        {% if department.id == staff.department_id %}
+                            selected
+                        {% endif %}>
+                        {{ department.name }} ({{ department.code }})
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Update Staff</button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('staff_list') }}">
+            Back to Staff List
+        </a>
+
+    </div>
+
+</body>
+</html>
